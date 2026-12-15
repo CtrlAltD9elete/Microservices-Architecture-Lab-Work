@@ -1,0 +1,71 @@
+name: neongrid
+services:
+  user:
+    build:
+      context: .
+      args: {SERVICE: user}
+    ports: ["127.0.0.1:8001:8000"]
+    volumes: ["user-data:/data"]
+  product:
+    build:
+      context: .
+      args: {SERVICE: product}
+    ports: ["127.0.0.1:8002:8000"]
+    volumes: ["product-data:/data"]
+  cart:
+    build:
+      context: .
+      args: {SERVICE: cart}
+    ports: ["127.0.0.1:8003:8000"]
+    volumes: ["cart-data:/data"]
+    depends_on: [user, product]
+    environment:
+      USER_URL: http://user:8000
+      PRODUCT_URL: http://product:8000
+  inventory:
+    build:
+      context: .
+      args: {SERVICE: inventory}
+    ports: ["127.0.0.1:8004:8000"]
+    volumes: ["inventory-data:/data"]
+    depends_on: [product]
+    environment:
+      PRODUCT_URL: http://product:8000
+  payment:
+    build:
+      context: .
+      args: {SERVICE: payment}
+    ports: ["127.0.0.1:8005:8000"]
+    volumes: ["payment-data:/data"]
+  order:
+    build:
+      context: .
+      args: {SERVICE: order}
+    ports: ["127.0.0.1:8006:8000"]
+    volumes: ["order-data:/data"]
+    depends_on: [user, cart, inventory, payment]
+    environment:
+      USER_URL: http://user:8000
+      CART_URL: http://cart:8000
+      INVENTORY_URL: http://inventory:8000
+      PAYMENT_URL: http://payment:8000
+  frontend:
+    build:
+      context: .
+      args: {SERVICE: frontend}
+    ports: ["127.0.0.1:8080:8000"]
+    depends_on: [user, product, inventory, payment, order, cart]
+    environment:
+      USER_URL: http://user:8000
+      PRODUCT_URL: http://product:8000
+      INVENTORY_URL: http://inventory:8000
+      PAYMENT_URL: http://payment:8000
+      ORDER_URL: http://order:8000
+      CART_URL: http://cart:8000
+volumes:
+  user-data:
+  product-data:
+  cart-data:
+  inventory-data:
+  payment-data:
+  order-data:

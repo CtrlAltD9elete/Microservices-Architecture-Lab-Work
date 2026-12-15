@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080911">
+<title>NeonGrid — Магазин електроніки</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/shop.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="NeonGrid"><img src="/static/logo.svg" alt="">NEON<b>GRID</b></a>
+<nav><button data-do="home">Каталог</button><button data-do="orders">Замовлення</button></nav>
+<label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Пошук товарів" aria-label="Пошук товарів"><kbd>/</kbd></label>
+<div class="tools">
+<button aria-label="Обране" data-do="saved" title="Обране"><i data-icon="heart"></i></button>
+<button aria-label="Профіль" data-do="profile" title="Профіль"><i data-icon="user"></i></button>
+<button class="basket" data-do="cart" aria-label="Кошик"><i data-icon="cart"></i><span>Кошик</span><b id="count">0</b></button>
+</div></div></header>
+<main class="wrap">
+<section id="hero">
+<div class="pitch">
+<div class="label"><i data-icon="wave"></i> НОВИНКА АУДІО</div>
+<h1>PULSE <em>X1</em></h1>
+<p>Бездротові навушники з активним шумозаглушенням</p>
+<button class="primary" data-do="view" data-id="1">Переглянути <i data-icon="arrow"></i></button>
+</div>
+<div class="serial" aria-hidden="true">NG–01 &nbsp; // &nbsp; AUDIO</div>
+</section>
+<section id="catalog">
+<div class="row heading"><h2 id="title">Каталог</h2><div class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Сортування">
+<option value="default">За замовчуванням</option><option value="low">Спочатку дешевші</option>
+<option value="high">Спочатку дорожчі</option><option value="new">Спочатку нові</option>
+</select><i data-icon="down"></i></div></div>
+<div id="filters"></div><div id="grid" aria-live="polite"></div>
+</section></main>
+<footer class="wrap row"><span>NEONGRID &nbsp; © 2026</span><button data-do="manage"><i data-icon="box"></i> Керування магазином</button></footer>
+<dialog><div class="row top"><h2 id="modalTitle"></h2><button data-do="close" aria-label="Закрити"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
